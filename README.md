@@ -46,7 +46,54 @@ On Linux, you can only see which process owns a port if you own that process or 
 sudo ~/.cargo/bin/whoisport 5432
 ```
 
-To avoid typing that every time, add an alias to your `~/.bashrc` or `~/.zshrc`:
+To avoid typing that every time, add an alias to your `~/.bashrc`, `~/.zshrc` or `fish`:
+## Setting up the `whoisport` command
+
+On Linux, seeing which process owns a port usually requires root, so the easiest setup is an alias that runs the tool with `sudo`. Pick the steps for your shell (run `echo $SHELL` if you're not sure which one you use).
+
+### Bash
+
+1. Add the alias to `~/.bashrc`:
+   ```bash
+   echo "alias whoisport='sudo ~/.cargo/bin/whoisport'" >> ~/.bashrc
+   ```
+2. Reload the config (or open a new terminal):
+   ```bash
+   source ~/.bashrc
+   ```
+
+### Zsh
+
+1. Add the alias to `~/.zshrc`:
+   ```zsh
+   echo "alias whoisport='sudo ~/.cargo/bin/whoisport'" >> ~/.zshrc
+   ```
+2. Reload the config (or open a new terminal):
+   ```zsh
+   source ~/.zshrc
+   ```
+
+### Fish
+
+1. Save the alias (this is persistent, no config file editing needed):
+   ```fish
+   alias --save whoisport 'sudo ~/.cargo/bin/whoisport'
+   ```
+2. That's it. Fish loads it automatically in every new terminal.
+
+### Verify
+
+Open a new terminal and run:
+
+```bash
+type whoisport
+```
+
+It should report that `whoisport` is an alias (bash/zsh) or a function (fish). Then try:
+
+```bash
+whoisport 5432
+```
 
 ```bash
 alias whoisport='sudo ~/.cargo/bin/whoisport'
