@@ -5,7 +5,7 @@ fn main() {
     let port_str = match args.get(1).map(|s| s.trim()) {
         Some(p) if !p.is_empty() => p,
         _ => {
-            eprintln!("Error: please enter a port, e.g. `cargo run -- 8080`");
+            eprintln!("Command format: whoisport [port]");
             process::exit(1);
         }
     };
