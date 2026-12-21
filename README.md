@@ -110,6 +110,6 @@ cargo install --path . --force
 
 ## Notes
 
-- Only TCP ports are checked for now.
+- TCP and UDP are supported.
 - This tool is read-only. It never kills or modifies processes.
 - Built with the [`listeners`](https://crates.io/crates/listeners) crate.
